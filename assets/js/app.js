@@ -23,8 +23,8 @@
       .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x6F0; }).trim();
   }
   var PIN = '<svg viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M48 6C30.3 6 16 20.3 16 38c0 22 32 50 32 50s32-28 32-50C80 20.3 65.7 6 48 6z" fill="#F2B33D"/>' +
-    '<path d="M34 38l10 10 20-21" stroke="#0F1E33" stroke-width="8"/>' +
+    '<g class="bp"><path d="M48 6C30.3 6 16 20.3 16 38c0 22 32 50 32 50s32-28 32-50C80 20.3 65.7 6 48 6z" fill="#F2B33D"/>' +
+    '<path d="M34 38l10 10 20-21" stroke="#0F1E33" stroke-width="8"/></g>' +
     '<path d="M6 90C20 80 32 96 48 90S76 84 90 92" stroke="#3DDBB9" stroke-width="5" stroke-dasharray="0.1 9"/></svg>';
   function svcById(id) { for (var i = 0; i < S.length; i++) if (S[i].id === id) return S[i]; return null; }
 
@@ -142,6 +142,24 @@
     if (document.hidden === false) requestAnimationFrame(frame);
   }
 
+
+  /* ---------- دبوس عند النقر أو اللمس ---------- */
+  function initTapPin() {
+    var live = 0;
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (live >= 6) return;
+      live++;
+      var w = el('div', { 'class': 'tap', 'aria-hidden': 'true',
+        style: 'left:' + e.clientX + 'px;top:' + e.clientY + 'px',
+        html: '<svg viewBox="0 0 26 34" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M13 1.5C6.4 1.5 1.5 6.6 1.5 13c0 8.5 11.5 19 11.5 19s11.5-10.5 11.5-19C24.5 6.6 19.6 1.5 13 1.5z" fill="#F2B33D" stroke="#0F1E33" stroke-width="2"/>' +
+          '<path d="M8.5 13l3.5 3.5 6-7" stroke="#0F1E33" stroke-width="2.8"/></svg>' });
+      document.body.appendChild(w);
+      setTimeout(function () { live--; if (w.parentNode) w.parentNode.removeChild(w); }, 1100);
+    }, { passive: true });
+  }
+
   /* ---------- request ---------- */
   var ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   function makeCode() {
@@ -236,5 +254,5 @@
     if (pre) lookup();
   }
 
-  mountChrome(); renderServices(); initCarousel(); initHeroMap(); initRequest(); initTrack();
+  mountChrome(); renderServices(); initCarousel(); initHeroMap(); initTapPin(); initRequest(); initTrack();
 })();

@@ -218,3 +218,35 @@ summary{display:flex;align-items:center;min-height:44px}
 @media (hover:none){.svc:hover{transform:none}.btn-teal:hover,.car-btn:hover{background:revert-layer}}
 @media (forced-colors:active){.btn,.chip,.svc,.car-btn,.car-dot{border:1.5px solid ButtonText}.car-dot[aria-current="true"]{background:Highlight}}
 @media (max-width:420px){.bar{gap:12px}.nav{gap:2px 14px}}
+
+/* دبوس الشعار في الهيدر يتنقل بين ثلاث نقاط على الخط المنقّط */
+.brand .bp{animation:bphop 7s ease-in-out infinite}
+@keyframes bphop{
+  0%,16%{transform:translate(-26px,0)}
+  22%{transform:translate(-13px,-14px)}
+  28%,44%{transform:translate(0,0)}
+  50%{transform:translate(13px,-14px)}
+  56%,72%{transform:translate(26px,0)}
+  78%{transform:translate(0,-16px)}
+  86%,100%{transform:translate(-26px,0)}
+}
+/* دبوس النقر: حركة بهلوانية خفيفة */
+.tap{position:fixed;z-index:9999;width:0;height:0;pointer-events:none}
+.tap svg{max-width:none;position:absolute;left:-17px;bottom:0;width:34px;height:44px;transform-origin:50% 100%;animation:tappin .95s cubic-bezier(.3,.7,.3,1) forwards}
+.tap::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid #F2B33D;opacity:0;animation:tapring .5s ease-out .5s forwards}
+@keyframes tappin{
+  0%{opacity:0;transform:translateY(0) scale(.2) rotate(-40deg)}
+  20%{opacity:1;transform:translateY(-34px) scale(1.15) rotate(180deg)}
+  45%{transform:translateY(-46px) scale(1.1) rotate(360deg)}
+  65%{transform:translateY(0) scale(1.25,.78) rotate(360deg)}
+  78%{transform:translateY(-10px) scale(.95,1.08) rotate(360deg)}
+  90%{opacity:1;transform:translateY(0) scale(1) rotate(360deg)}
+  100%{opacity:0;transform:translateY(-4px) scale(1) rotate(360deg)}
+}
+@keyframes tapring{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2.6)}}
+@media (prefers-reduced-motion:reduce){
+  .brand .bp{animation:none}
+  .tap svg{animation:tapfade .8s ease-out forwards}
+  .tap::after{display:none}
+  @keyframes tapfade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+}
