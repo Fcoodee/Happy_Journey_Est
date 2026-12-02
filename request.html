@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F1E33">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>اطلب خدمتك — الرحلة السعيدة</title>
+<meta name="robots" content="noindex">
+</head>
+<body data-page="request">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header id="site-head" class="site-head"></header>
+<div class="page-head"><div class="wrap">
+  <h1>اطلب خدمتك</h1>
+  <p>عبّئ البيانات الأساسية فقط. بعد الإرسال تُفتح محادثة واتساب برسالة جاهزة، ويظهر رقم طلبك لتتبّعه.</p>
+</div></div>
+<main id="main"><section style="padding-top:40px"><div class="wrap layout">
+  <div class="main card">
+    <form id="req-form" class="form" novalidate>
+      <div class="two">
+        <div class="field"><label for="f-service">الخدمة</label><select id="f-service" name="service"></select></div>
+        <div class="field"><label for="f-type">نوع الطلب</label><select id="f-type" name="type"></select></div>
+      </div>
+      <div class="two" id="extra"></div>
+      <div class="two">
+        <div class="field"><label for="f-name">الاسم الكامل</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+        <div class="field"><label for="f-phone">رقم الجوال</label><input id="f-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx" style="text-align:right"></div>
+      </div>
+      <div class="field"><label for="f-note">ملاحظات (اختياري)</label><textarea id="f-note" name="note" rows="3"></textarea>
+        <small>لا تكتب أرقام هوية أو كلمات مرور أو رموز تحقق هنا.</small></div>
+      <label class="check"><input type="checkbox" name="consent"><span>أوافق على استخدام بياناتي لإنجاز طلبي والتواصل معي بشأنه فقط. <a href="privacy.html">سياسة الخصوصية</a></span></label>
+      <div class="err" id="f-err" role="alert"></div>
+      <button class="btn btn-teal btn-lg" type="submit">أرسل الطلب عبر واتساب</button>
+    </form>
+
+    <div class="done-box" id="done" tabindex="-1">
+      <h2 style="font-size:26px;font-weight:600">تم تجهيز طلبك</h2>
+      <p>احتفظ برقم طلبك، ثم اضغط «فتح واتساب» وأرسل الرسالة الجاهزة لنبدأ.</p>
+      <div class="code" id="done-code" aria-label="رقم الطلب"></div>
+      <div class="cta-row">
+        <a class="btn btn-teal btn-lg" id="done-wa" href="#" target="_blank" rel="noopener">فتح واتساب وإرسال الطلب</a>
+        <button class="btn btn-line-ink" type="button" id="copy-code">نسخ رقم الطلب</button>
+        <button class="btn btn-line-ink" type="button" id="copy-msg">نسخ الرسالة</button>
+      </div>
+      <p class="notice"><b>مهم:</b> طلبك لا يُعتبر مستلماً حتى تُرسَل الرسالة في واتساب. بعد ذلك تابع حالته من <a id="done-track" href="track.html">صفحة التتبّع</a>.</p>
+    </div>
+  </div>
+  <aside class="side">
+    <div class="notice"><b>لا ترسل أبداً</b> كلمة مرور أو رمز تحقق (OTP) لأي منصة حكومية، لا في النموذج ولا في واتساب.</div>
+    <div class="card"><b>تفضّل التواصل المباشر؟</b><p style="color:var(--slate);font-size:15px;margin-top:6px">راسلنا على واتساب: <a class="ltr" href="https://wa.me/966506661276">0506661276</a></p></div>
+  </aside>
+</div></section></main>
+<footer id="site-foot" class="site-foot"></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/services.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
