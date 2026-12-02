@@ -154,3 +154,19 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--amber);outline-o
 .car-dots{display:flex;gap:8px}
 .car-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer}
 .car-dot[aria-current="true"]{background:var(--ink)}
+
+/* تمييز بطاقات الخدمات */
+.svc{border-top:5px solid var(--a,var(--teal))}
+.svc .ico{background:var(--t,var(--tint));color:var(--a,var(--teal))}
+.svc:hover{border-color:var(--a,var(--teal));border-top-color:var(--a,var(--teal))}
+.svc:nth-child(11n+1){--t:#E3F2EF;--a:#086259}
+.svc:nth-child(11n+2){--t:#E6EEFB;--a:#1D4E9E}
+.svc:nth-child(11n+3){--t:#FDF0D2;--a:#7A4B00}
+.svc:nth-child(11n+4){--t:#F1E8FA;--a:#5E2E94}
+.svc:nth-child(11n+5){--t:#FBE4E2;--a:#9B1C14}
+.svc:nth-child(11n+6){--t:#E2F3F8;--a:#0B627A}
+.svc:nth-child(11n+7){--t:#E8F3DF;--a:#3B6A12}
+.svc:nth-child(11n+8){--t:#FCE8F1;--a:#9A2A5C}
+.svc:nth-child(11n+9){--t:#EDEBFA;--a:#3F3A9E}
+.svc:nth-child(11n+10){--t:#FDE9DC;--a:#9A4210}
+.svc:nth-child(11n+11){--t:#E5EEF0;--a:#2F5560}
