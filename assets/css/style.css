@@ -199,7 +199,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--amber);outline-o
   .hero-visual .hero-card .row{padding:8px 12px;font-size:14px;border-radius:12px}
   .hero-visual .hero-card .chip{font-size:12px;padding:3px 8px}
 }
-@media (prefers-reduced-motion:reduce){.hj-chk{animation:none}.hj-city.on .hj-ring{animation:none}}
+@media (prefers-reduced-motion:reduce){html:not([data-motion="on"]) .hj-chk{animation:none}html:not([data-motion="on"]) .hj-city.on .hj-ring{animation:none}}
+html[data-motion="off"] .hj-chk,html[data-motion="off"] .hj-city.on .hj-ring,html[data-motion="off"] .brand .bp{animation:none}
 
 /* توافق الأنظمة والأجهزة */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:rgba(10,122,111,.18)}
@@ -245,8 +246,12 @@ summary{display:flex;align-items:center;min-height:44px}
 }
 @keyframes tapring{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(2.6)}}
 @media (prefers-reduced-motion:reduce){
-  .brand .bp{animation:none}
-  .tap svg{animation:tapfade .8s ease-out forwards}
-  .tap::after{display:none}
+  html:not([data-motion="on"]) .brand .bp{animation:none}
+  html:not([data-motion="on"]) .tap svg{animation:tapfade .8s ease-out forwards}
+  html:not([data-motion="on"]) .tap::after{display:none}
   @keyframes tapfade{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 }
+html[data-motion="off"] .tap svg{animation:tapfade .8s ease-out forwards}
+html[data-motion="off"] .tap::after{display:none}
+.motion-btn{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid #3DDBB9;background:transparent;color:#fff;font:700 15px/1 'Tajawal',sans-serif;cursor:pointer}
+.motion-btn:hover{background:rgba(61,219,185,.15)}

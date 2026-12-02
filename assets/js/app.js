@@ -121,12 +121,10 @@
     var pts = cities.map(function (c) { var d = c.querySelector('.hj-dot'); return { x: +d.getAttribute('cx'), y: +d.getAttribute('cy') }; });
     function at(p, lift) { pin.setAttribute('transform', 'translate(' + (p.x - 13) + ',' + (p.y - 34 - (lift || 0)) + ')'); }
     function mark(i) { cities.forEach(function (c, k) { c.classList.toggle('on', k === i); }); legs.forEach(function (l, k) { l.classList.toggle('on', k < i); }); }
-    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { at(pts[4]); mark(4); return; }
-    var LEG = 1500, STAY = 1100, i = 0, t0 = null, state = 'stay';
+    var LEG = 1500, STAY = 1100, i = 0, t0 = null, state = 'stay', running = false;
     function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-    at(pts[0]); mark(0);
     function frame(ts) {
+      if (!running) return;
       if (t0 === null) t0 = ts;
       var el = ts - t0;
       if (state === 'stay') {
@@ -139,7 +137,31 @@
       }
       requestAnimationFrame(frame);
     }
-    if (document.hidden === false) requestAnimationFrame(frame);
+    function start() { if (running) return; running = true; i = 0; state = 'stay'; t0 = null; at(pts[0]); mark(0); requestAnimationFrame(frame); }
+    function stop() { running = false; at(pts[4]); mark(4); }
+    /* تفضيل النظام «تقليل الحركة» (يفعّله أندرويد عند «إزالة الرسوم المتحركة» أو توفير الطاقة) */
+    var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var root = document.documentElement, store = null;
+    try { store = localStorage.getItem('hj_motion'); } catch (x) {}
+    if (store === 'on') root.setAttribute('data-motion', 'on');
+    var btn = null;
+    function apply() {
+      var dm = root.getAttribute('data-motion'), on = dm === 'on' || (dm !== 'off' && !(mq && mq.matches));
+      if (on) start(); else stop();
+      if (btn) { btn.textContent = on ? 'إيقاف الحركة' : 'تشغيل الحركة'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    }
+    if (mq && (mq.matches || store === 'on')) {
+      btn = el('button', { type: 'button', 'class': 'motion-btn' });
+      btn.addEventListener('click', function () {
+        var on = root.getAttribute('data-motion') === 'on';
+        if (mq.matches) { if (on) root.removeAttribute('data-motion'); else root.setAttribute('data-motion', 'on'); }
+        else { root.setAttribute('data-motion', on ? 'off' : 'on'); }
+        try { localStorage.setItem('hj_motion', root.getAttribute('data-motion') || 'off'); } catch (x) {}
+        apply();
+      });
+      svg.parentNode.insertBefore(btn, svg);
+    }
+    apply();
   }
 
 
