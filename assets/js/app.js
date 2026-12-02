@@ -113,6 +113,35 @@
     root.appendChild(track); root.appendChild(el('div', { 'class': 'car-ctl' }, [prev, dots, next])); mark(0);
   }
 
+
+  /* ---------- رحلة الشعار على الخريطة ---------- */
+  function initHeroMap() {
+    var svg = document.getElementById('hj-map'); if (!svg) return;
+    var pin = document.getElementById('hj-pin'), cities = [].slice.call(svg.querySelectorAll('.hj-city')), legs = [].slice.call(svg.querySelectorAll('.hj-leg'));
+    var pts = cities.map(function (c) { var d = c.querySelector('.hj-dot'); return { x: +d.getAttribute('cx'), y: +d.getAttribute('cy') }; });
+    function at(p, lift) { pin.setAttribute('transform', 'translate(' + (p.x - 13) + ',' + (p.y - 34 - (lift || 0)) + ')'); }
+    function mark(i) { cities.forEach(function (c, k) { c.classList.toggle('on', k === i); }); legs.forEach(function (l, k) { l.classList.toggle('on', k < i); }); }
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { at(pts[4]); mark(4); return; }
+    var LEG = 1500, STAY = 1100, i = 0, t0 = null, state = 'stay';
+    function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    at(pts[0]); mark(0);
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var el = ts - t0;
+      if (state === 'stay') {
+        if (el >= STAY) { if (i === pts.length - 1) { i = 0; mark(0); at(pts[0]); t0 = ts; return requestAnimationFrame(frame); } state = 'move'; t0 = ts; el = 0; cities.forEach(function (c) { c.classList.remove('on'); }); }
+      }
+      if (state === 'move') {
+        var t = Math.min(1, el / LEG), e = ease(t), a = pts[i], b = pts[i + 1];
+        at({ x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e }, Math.sin(Math.PI * t) * 16);
+        if (t >= 1) { i++; state = 'stay'; t0 = ts; mark(i); at(pts[i]); }
+      }
+      requestAnimationFrame(frame);
+    }
+    if (document.hidden === false) requestAnimationFrame(frame);
+  }
+
   /* ---------- request ---------- */
   var ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   function makeCode() {
@@ -207,5 +236,5 @@
     if (pre) lookup();
   }
 
-  mountChrome(); renderServices(); initCarousel(); initRequest(); initTrack();
+  mountChrome(); renderServices(); initCarousel(); initHeroMap(); initRequest(); initTrack();
 })();
