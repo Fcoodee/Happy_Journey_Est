@@ -41,14 +41,14 @@
       });
       nav.appendChild(el('a', { href: 'request.html', 'class': 'btn btn-mint', text: 'اطلب الآن' }));
       var brand = el('a', { href: 'index.html', 'class': 'brand', 'aria-label': 'الرحلة السعيدة — الصفحة الرئيسية',
-        html: PIN + '<span><b>الرحلة السعيدة</b><small>مؤسسة للخدمات التسويقية</small></span>' });
+        html: PIN + '<span><small>مؤسسة</small><b>الرحلة السعيدة</b><small>للخدمات التسويقية</small></span>' });
       var bar = el('div', { 'class': 'wrap bar' }, [brand, nav]);
       head.appendChild(bar);
     }
     var foot = document.getElementById('site-foot');
     if (foot) {
       var left = el('div', {}, [
-        el('b', { text: C.nameAr, style: 'font-family:Readex Pro,sans-serif;font-size:18px' }),
+        el('b', { text: C.nameAr, style: 'font-size:18px' }),
         el('small', { 'class': 'ltr', text: C.nameEn }),
         el('small', { text: 'لسنا جهة حكومية. نتولى إجراءات طلبك ومتابعته نيابةً عنك.' }),
         C.crNumber ? el('small', { text: 'السجل التجاري: ' + C.crNumber }) : null
@@ -72,6 +72,45 @@
       ]);
       g.appendChild(a);
     });
+  }
+
+
+  /* ---------- carousel ---------- */
+  function initCarousel() {
+    var root = document.getElementById('car'); if (!root) return;
+    var items = [
+      ['assets/posters/poster-1.png', 'بوستر: معاملاتك صارت أونلاين. اطلب إنجاز معاملتك من جوالك وتابع حالتها برقم طلبك.'],
+      ['assets/posters/poster-2.png', 'بوستر: اختر خدمتك ونحن نتولى الباقي، مع أيقونات الخدمات الحكومية الإحدى عشرة.'],
+      ['assets/posters/poster-3.png', 'بوستر: تابع طلبك خطوة بخطوة برقم الطلب HJ-XXXX-XXXX.']
+    ];
+    var track = el('div', { 'class': 'car-track', tabindex: '0', role: 'group', 'aria-label': 'بوسترات الحملة' });
+    var dots = el('div', { 'class': 'car-dots' }), slides = [], dotEls = [], cur = 0;
+    items.forEach(function (it, i) {
+      var fig = el('figure', { 'class': 'car-slide', role: 'group', 'aria-roledescription': 'شريحة', 'aria-label': (i + 1) + ' من ' + items.length }, [
+        el('img', { src: it[0], alt: it[1], loading: i ? 'lazy' : 'eager', width: '1080', height: '1920' })]);
+      track.appendChild(fig); slides.push(fig);
+      var d = el('button', { type: 'button', 'class': 'car-dot', 'aria-label': 'الانتقال إلى البوستر ' + (i + 1) });
+      d.addEventListener('click', function () { go(i); }); dots.appendChild(d); dotEls.push(d);
+    });
+    function mark(i) { cur = i; dotEls.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); }
+    function go(i) {
+      i = Math.max(0, Math.min(items.length - 1, i));
+      var t = slides[i], x = t.offsetLeft - (track.clientWidth - t.clientWidth) / 2;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: x - track.offsetLeft + track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); mark(i);
+    }
+    var prev = el('button', { type: 'button', 'class': 'car-btn', 'aria-label': 'السابق', text: '›' });
+    var next = el('button', { type: 'button', 'class': 'car-btn', 'aria-label': 'التالي', text: '‹' });
+    prev.addEventListener('click', function () { go(cur - 1); }); next.addEventListener('click', function () { go(cur + 1); });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { go(cur + 1); e.preventDefault(); } if (e.key === 'ArrowRight') { go(cur - 1); e.preventDefault(); } });
+    var tm; track.addEventListener('scroll', function () {
+      clearTimeout(tm); tm = setTimeout(function () {
+        var c = track.scrollLeft + track.clientWidth / 2 - 0, best = 0, bd = 1e9;
+        slides.forEach(function (s, k) { var m = s.offsetLeft + s.clientWidth / 2 - track.offsetLeft; var d = Math.abs(m - c); if (d < bd) { bd = d; best = k; } });
+        mark(best);
+      }, 80);
+    });
+    root.appendChild(track); root.appendChild(el('div', { 'class': 'car-ctl' }, [prev, dots, next])); mark(0);
   }
 
   /* ---------- request ---------- */
@@ -168,5 +207,5 @@
     if (pre) lookup();
   }
 
-  mountChrome(); renderServices(); initRequest(); initTrack();
+  mountChrome(); renderServices(); initCarousel(); initRequest(); initTrack();
 })();
